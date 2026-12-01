@@ -16,7 +16,7 @@ def write(path, verbose=False, charset="latin-1"):
     text = txt.read()
     txt.close()
     leng = len(text)
-    width = math.ceil(math.sqrt(leng/3))
+    width = math.ceil(math.sqrt(leng/4))
     height = width
     image = Image.new("RGBA" ,(width, height))
     num = text
