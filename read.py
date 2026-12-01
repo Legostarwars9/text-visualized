@@ -4,7 +4,9 @@ from time import *
 import sys
 def read(path, verbose=False, charset="latin-1"):
     path = Path(path)
-    im = Image.open(path).convert("RGB")
+    im = Image.open(path)
+    filetype = im.info.get("filename") 
+    im.convert("RGBA")
     file = path.stem + path.suffix
     for infile in file:
          try:
@@ -17,15 +19,14 @@ def read(path, verbose=False, charset="latin-1"):
                 print(file, im.format, f"{im.size}x{im.mode}")
             except OSError:
                 pass
-    ltime = strftime(f"%m-%d_%H:%M:%S", localtime())
-    txtfile = "output_text-" + ltime + ".txt"
-    txt = open(txtfile, "x")
-    txt.close()
-    txt = open(txtfile, "a")
+    if sys.platform == "win32":
+        ltime = strftime(f"%m-%d_%H-%M-%S", localtime())
+    elif sys.platform == "linux":
+        ltime = strftime(f"%m-%d_%H:%M:%S", localtime())
+    txtfile = filename if filename else "output_text-" + ltime + ".txt"
+    txt = open(txtfile, "xb", encoding="latin-1")
     pixel = im.getdata()
-    for rgb in pixel:
-        r, g, b = rgb
-        txt.write(chr(r))
-        txt.write(chr(g))
-        txt.write(chr(b))
+    for rgba in pixel:
+        r, g, b, alpha = rgba  
+        txt.write(bytes([r, g, b, alpha]))
     txt.close()

@@ -24,7 +24,7 @@ Usage:
 
 Options:
     -h --help           Show this help page
-    -v --verbose        Show more information (Live Logging)
+    -v --verbose        Show more information
     -V --version        Show version
     -o --output <file>  Specify output file
     -r --read           Read Image
@@ -73,10 +73,6 @@ if sys.argv[1].startswith("-"):
     pgm_help(1)
     sys.exit(1)
 
-if not sys.argv[1].endswith((".png", ".txt")):
-    print("Invalid file type")
-    sys.exit(0)
-
 if "-o" in sys.argv or "--output" in sys.argv:
     output = sys.argv[sys.argv.index("-o") + 1]
     output = output + "/output.png"
@@ -97,9 +93,9 @@ if "-r" in sys.argv or "--read" in sys.argv:
             print("File not found")
             sys.exit(0)
 
-if sys.argv[1].startswith(("/", "~")) and sys.argv[1].endswith(".txt"):
+if sys.argv[1].startswith(("/", "~")):
     write.write(sys.argv[1])
-if not sys.argv[1].startswith(("/", "~")) and sys.argv[1].endswith(".txt"):
+if not sys.argv[1].startswith(("/", "~")):
     if Path.exists(Path(sys.argv[1]).resolve()) and verbose == True:
         print("File Path:", Path(sys.argv[1]).resolve())
         time.sleep(0.5)
