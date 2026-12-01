@@ -5,7 +5,7 @@ import sys
 def read(path, verbose=False, charset="latin-1"):
     path = Path(path)
     im = Image.open(path)
-    filetype = im.info.get("filename") 
+    filename = im.info.get("filename") 
     im.convert("RGBA")
     file = path.stem + path.suffix
     for infile in file:
