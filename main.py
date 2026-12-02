@@ -23,8 +23,8 @@ Usage:
 
 Options:
     -h --help           Show this help page
-    -v --verbose        Show more information
-    -V --version        Show version
+    -V --verbose        Show more information
+    -v --version        Show version
     -o --output <file>  Specify output file
     -r --read           Read Image
     -g --gui            Start in GUI
@@ -45,22 +45,16 @@ if "-g" in sys.argv or "--gui" in sys.argv:
     GUI.startgui()
     sys.exit(0)
 
-if "-u" in sys.argv or "--url" in sys.argv:
-    url = True
-
 if "-h" in sys.argv or "--help" in sys.argv:
     pgm_help(0)
     sys.exit(0)
 
-if "-V" in sys.argv or "--version" in sys.argv:
+if "-v" in sys.argv or "--version" in sys.argv:
     print("Version:",version)
     sys.exit(0)
 
-if "-v" in sys.argv or "--verbose" in sys.argv:
+if "-V" in sys.argv or "--verbose" in sys.argv:
     verbose = True
-
-if "-u" in sys.argv or "--utf-8" in sys.argv:
-    charset = "utf-8"
 
 if len(sys.argv) < 2:
     pgm_help(0)
