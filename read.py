@@ -2,7 +2,7 @@ from PIL import Image
 from pathlib import Path
 from time import *
 import sys
-def read(path, verbose=False, charset="latin-1"):
+def read(path, verbose=False):
     path = Path(path)
     im = Image.open(path)
     filename = im.info.get("filename") 
@@ -24,7 +24,7 @@ def read(path, verbose=False, charset="latin-1"):
     elif sys.platform == "linux":
         ltime = strftime(f"%m-%d_%H:%M:%S", localtime())
     txtfile = filename if filename else "output_text-" + ltime + ".txt"
-    txt = open(txtfile, "xb", encoding="latin-1")
+    txt = open(txtfile, "xb")
     pixel = im.getdata()
     for rgba in pixel:
         r, g, b, alpha = rgba  
