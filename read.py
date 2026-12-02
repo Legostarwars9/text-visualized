@@ -4,10 +4,9 @@ from time import *
 import sys
 def read(path, verbose=False):
     path = Path(path)
-    im = Image.open(path)
+    im = Image.open(path).convert("RGBA")
     filename = im.info.get("filename") 
     filesize = im.info.get("filesize")
-    im.convert("RGBA")
     file = path.stem + path.suffix
     for infile in file:
          try:
