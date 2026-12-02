@@ -5,7 +5,7 @@ from time import *
 import sys
 from PIL.PngImagePlugin import PngInfo
 
-def write(path, verbose=False, charset="latin-1"):
+def write(path, verbose=False):
     path = Path(path)
     if sys.platform == "win32":
         ltime = strftime(f"%m-%d_%H-%M-%S", localtime())
@@ -34,4 +34,5 @@ def write(path, verbose=False, charset="latin-1"):
             img[x, y] = (r, g, b, a)
     metadata = PngInfo()
     metadata.add_text("filename", path.name)
+    metadata.add_text("filesize", str(leng))
     image.save(imgfile, "PNG", pnginfo=metadata)
