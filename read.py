@@ -24,7 +24,12 @@ def read(path, verbose=False):
     elif sys.platform == "linux":
         ltime = strftime(f"%m-%d_%H:%M:%S", localtime())
     txtfile = filename if filename else "output_text-" + ltime + ".txt"
-    txt = open(txtfile, "xb")
+    try:
+        txt = open(txtfile, "xb")
+    except FileExistsError:
+        print("file Exists")
+        txtfile = input("Input New Name: ")
+        txt = open(txtfile, "xb")
     pixel = im.getdata()
     for rgba in pixel:
         r, g, b, alpha = rgba  
