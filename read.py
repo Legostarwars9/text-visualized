@@ -27,7 +27,7 @@ def read(path, verbose=False):
     try:
         txt = open(txtfile, "xb")
     except FileExistsError:
-        print("file Exists")
+        print("file Exists as:", txtfile)
         txtfile = input("Input New Name: ")
         txt = open(txtfile, "xb")
     pixel = im.getdata()
