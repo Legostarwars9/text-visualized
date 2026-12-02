@@ -7,11 +7,10 @@ import write
 import GUI
 from pathlib import Path
 #Default Variables
-version = "0.0.4"
+version = "0.1.0"
 output = Path.cwd() / "output.png"
 cwd = Path.cwd()
 verbose = False
-charset = "latin-1"
 
 #Def Funcs
 def pgm_help(synerr):
@@ -31,11 +30,9 @@ Options:
     -g --gui            Start in GUI
     
 How 2 Use:
-    txt2img makes a image with color data based on the input .txt file or allows the reverse with the -r flag
-    using the -r flag requires you to input an image and it will output a .txt file based on the data in the image
+    txt2img makes a image with color data based on the input file or allows the reverse with the -r flag
+    using the -r flag requires you to input an image and it will output the original file based on the data in the image
     Only PNGs are supported.
-    
-    By default this program will use latin-1 encoding, though characters will most likely be lost if they are not in the latin-1 encoding language.
     """)
     sys.exit()
 
@@ -88,7 +85,7 @@ if "-r" in sys.argv or "--read" in sys.argv:
         else:
             time.sleep(0.5)
         if Path.exists(Path(sys.argv[1]).resolve()):
-            read.read(Path(sys.argv[1]).resolve(), verbose, charset)
+            read.read(Path(sys.argv[1]).resolve(), verbose)
         else:
             print("File not found")
             sys.exit(0)
@@ -102,7 +99,7 @@ if not sys.argv[1].startswith(("/", "~")):
     else:
         time.sleep(0.5)
     if Path.exists(Path(sys.argv[1]).resolve()):
-        write.write(Path(sys.argv[1]).resolve(), verbose, charset)
+        write.write(Path(sys.argv[1]).resolve(), verbose)
     else:
         print("File not found")
         sys.exit(0)
