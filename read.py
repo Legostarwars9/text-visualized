@@ -6,6 +6,7 @@ def read(path, verbose=False):
     path = Path(path)
     im = Image.open(path)
     filename = im.info.get("filename") 
+    filesize = im.info.get("filesize")
     im.convert("RGBA")
     file = path.stem + path.suffix
     for infile in file:
@@ -34,4 +35,6 @@ def read(path, verbose=False):
     for rgba in pixel:
         r, g, b, alpha = rgba  
         txt.write(bytes([r, g, b, alpha]))
+    if filesize is not None:
+        txt.truncate(int(filesize))
     txt.close()
